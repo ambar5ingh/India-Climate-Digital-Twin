@@ -9,9 +9,12 @@ from shapely.ops import transform
 src, dst = sys.argv[1], sys.argv[2]
 d = json.load(open(src))
 
+FIX = str.maketrans({">": "a", "|": "i", "@": "u", "#": "u", "\\": "i", "_": "-"})
+
 def tc(s):
+    s = s.translate(FIX).replace("24parganas", "24 Parganas")
     small = {"and", "of"}
-    return " ".join(w.capitalize() if w.lower() not in small else w.lower() for w in s.strip().split())
+    return " ".join("-".join(p.capitalize() for p in w.split("-")) if w.lower() not in small else w.lower() for w in s.strip().split())
 
 out = []
 for f in d["features"]:
