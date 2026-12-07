@@ -12,8 +12,8 @@ export const REF = [1951, 1980]; // reference period for anomalies
 export const PROJ_BASE = [1995, 2014]; // CMIP6 baseline period
 
 export const SCENARIOS = {
-  ssp245: { label: 'SSP2-4.5', long: 'Middle of the road: emissions peak mid-century', color: '#f2a600' },
-  ssp585: { label: 'SSP5-8.5', long: 'Fossil-fuelled development: very high emissions', color: '#e24d4d' },
+  ssp245: { label: 'SSP2-4.5', long: 'Middle of the road: emissions peak mid-century', color: '#e08a00' },
+  ssp585: { label: 'SSP5-8.5', long: 'Fossil-fuelled development: very high emissions', color: '#c62828' },
 };
 
 export const METRICS = {
