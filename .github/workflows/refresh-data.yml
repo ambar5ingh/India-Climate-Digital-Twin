@@ -1,0 +1,37 @@
+name: Refresh IMD observed data
+
+# Downloads IMD Pune gridded rainfall (0.25°) and Tmax/Tmin (1.0°) for 1951 to the
+# latest published year, aggregates to districts and commits public/data/imd_observed.json.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 3 15 2 *"   # yearly, after IMD publishes the previous year's grids
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-data
+  cancel-in-progress: false
+
+jobs:
+  imd:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy scipy shapely requests
+      - name: Build district aggregates from IMD grids
+        run: python scripts/imd_observed.py public/data/districts.geojson public/data/imd_observed.json
+      - name: Commit updated data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/imd_observed.json
+          if git diff --cached --quiet; then echo "No change"; exit 0; fi
+          git commit -m "data: refresh IMD observed district aggregates"
+          git pull --rebase origin main
+          git push origin HEAD:main

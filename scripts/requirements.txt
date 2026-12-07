@@ -1,0 +1,10 @@
+numpy>=1.26
+scipy>=1.11
+shapely>=2.0
+requests>=2.31
+# CMIP6 pipeline only
+xarray>=2024.6,<2025.1
+zarr>=2.18,<3
+gcsfs>=2024.6
+cftime
+pandas>=2.2
