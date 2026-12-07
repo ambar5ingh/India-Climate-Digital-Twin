@@ -1,0 +1,11 @@
+name: Probe IMD server
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - run: |
+          for v in "maxtemp.php maxtemp" "rainfall.php rain"; do set -- $v
+            curl -s -m 600 -o out.bin -w "$1 http=%{http_code} bytes=%{size_download} secs=%{time_total} speed=%{speed_download}\n" -X POST -d "$2=1990" https://imdpune.gov.in/cmpg/Griddata/$1 || echo "$1 failed"
+          done
